@@ -1,64 +1,33 @@
-*{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-    /* background-color: rgb(224, 222, 222); */
-    @import url('https://fonts.googleapis.com/css2?family=Open+Sans+Condensed:wght@300&display=swap')
-    font-family: 'Open Sans Condensed', sans-serif;
-}
-.navbar-collapse{
-    -webkit-justify-content: flex-end;
-    justify-content: flex-end; 
-    position:-webkit-sticky; 
-}
-
-
-.header{
-    text-transform: uppercase;
-    font-weight: 400;
-    font-size: 30%;
-    font-family: 'open Sans Condensed', sans-serif;
-    display: grid;
-    justify-content: center;
-    padding-top: 150px;
-    text-align: center;
-}
-
-.bank-logo{
-    display: flex;
-    justify-content: center;
-}
-div {
-    box-sizing: border-box;
-    width: 100%;
-    /* border: 100px solid black; */
-    float: left;
-    align-content: center;
-    align-items: center;
-}
-#Names, #form{
-    text-transform: capitalize;
-}
-
-form {
-    display: block;
-    margin: 0 auto;
-    width: 600px;
-}
-
-/* blockquote{
-    border-left: 4px solid;
-    margin: 10px 0 25px;
-    padding: 10px 10px 10px 20px;
-    color: #555;
-}
-.container{
-    padding: 10px 30px;
-}
-.country-container{
-    display: flex;
-} */
-.countries{
-    width: 90%;
-    max-width: 400px;
+:root { --ink:#192334; --gold:#dcae50; --cream:#f7f5ef; --navy:#101827; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--cream); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+a { color:inherit; }
+.container { width:min(1120px,calc(100% - 40px)); margin:0 auto; }
+.site-header { position:absolute; z-index:10; width:100%; border-bottom:1px solid rgba(255,255,255,.18); }
+.navbar { width:min(1120px,calc(100% - 40px)); min-height:82px; margin:auto; display:flex; align-items:center; justify-content:space-between; }
+.brand { display:flex; align-items:center; gap:10px; color:white; text-decoration:none; font-size:.92rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+.brand img { border-radius:50%; background:white; }
+.back-link { color:white; text-decoration:none; font-weight:700; }
+.giving-hero { min-height:520px; display:grid; align-items:end; background:url('giving-image.jpeg') center/cover no-repeat; color:white; }
+.giving-overlay { min-height:520px; width:100%; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:120px max(20px,calc((100% - 1120px)/2)) 70px; background:linear-gradient(90deg,rgba(16,24,39,.88),rgba(16,24,39,.25)); }
+.eyebrow { margin:0 0 10px; color:var(--gold); font-size:.78rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+h1,h2,p { margin-top:0; }
+h1 { max-width:760px; margin-bottom:18px; font-size:clamp(3.2rem,8vw,6rem); line-height:1; letter-spacing:-.05em; }
+.giving-overlay p:last-child { max-width:620px; font-size:1.15rem; }
+.giving-content { padding:88px 0; }
+.giving-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:24px; align-items:stretch; }
+.giving-card,.verses { background:white; border:1px solid #dde2ea; padding:44px; }
+.giving-card h2 { margin-bottom:12px; font-size:clamp(2.2rem,5vw,3.5rem); }
+.giving-card p:not(.eyebrow) { max-width:620px; color:#637083; }
+.button { display:inline-flex; min-height:50px; align-items:center; justify-content:center; margin-top:12px; border-radius:4px; padding:12px 22px; text-decoration:none; font-size:.84rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.button-primary { background:var(--gold); color:var(--navy); }
+.verses { display:flex; flex-direction:column; justify-content:center; background:var(--navy); color:white; border:0; }
+.verses blockquote { margin:0 0 18px; font-size:1.28rem; line-height:1.5; }
+.verses cite { color:var(--gold); font-weight:800; }
+@media (max-width:680px) {
+  .container,.navbar { width:min(100% - 32px,1120px); }
+  .brand span { display:none; }
+  .giving-overlay { padding-left:16px; padding-right:16px; }
+  .giving-grid { grid-template-columns:1fr; }
+  .giving-card,.verses { padding:28px 24px; }
 }
