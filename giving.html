@@ -31,10 +31,28 @@
     <section class="giving-content">
       <div class="container giving-grid">
         <article class="giving-card">
-          <p class="eyebrow">Tithes &amp; offerings</p>
+          <p class="eyebrow">Giving</p>
           <h2>Give securely</h2>
-          <p>Online giving is currently being configured. Please contact the church office for the verified bank account details or visit the church office to give in person.</p>
-          <a class="button button-primary" href="tel:+2349038154101">Call the church office</a>
+          <p>Enter your amount and email, then choose what you’re giving toward. Each option opens secure Paystack checkout.</p>
+          <form class="giving-form" id="giving-form">
+            <label class="form-field" for="giving-amount">
+              Amount (NGN)
+              <input id="giving-amount" name="amount" type="number" min="1" step="0.01" inputmode="decimal" placeholder="e.g. 5000" required>
+            </label>
+            <label class="form-field" for="giving-email">
+              Email address
+              <input id="giving-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </label>
+            <fieldset class="giving-options">
+              <legend>Choose a giving category</legend>
+              <button class="button button-primary" type="submit" data-category="Tithe">Give Tithe</button>
+              <button class="button button-primary" type="submit" data-category="Offering">Give Offering</button>
+              <button class="button button-primary" type="submit" data-category="Project Account">Give to Project Account</button>
+              <button class="button button-primary" type="submit" data-category="Welfare">Give to Welfare</button>
+              <button class="button button-primary" type="submit" data-category="Thanksgiving">Give Thanksgiving</button>
+            </fieldset>
+            <p class="payment-status" id="payment-status" role="status" aria-live="polite"></p>
+          </form>
         </article>
         <aside class="verses">
           <blockquote>“Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.”</blockquote>
@@ -43,5 +61,7 @@
       </div>
     </section>
   </main>
+  <script src="https://js.paystack.co/v1/inline.js" defer></script>
+  <script src="giving.js" defer></script>
 </body>
 </html>
