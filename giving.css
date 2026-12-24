@@ -21,6 +21,13 @@ h1 { max-width:760px; margin-bottom:18px; font-size:clamp(3.2rem,8vw,6rem); line
 .giving-card p:not(.eyebrow) { max-width:620px; color:#637083; }
 .button { display:inline-flex; min-height:50px; align-items:center; justify-content:center; margin-top:12px; border-radius:4px; padding:12px 22px; text-decoration:none; font-size:.84rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
 .button-primary { background:var(--gold); color:var(--navy); }
+.giving-form { display:grid; max-width:460px; gap:18px; }
+.form-field { display:grid; gap:7px; color:var(--ink); font-size:.9rem; font-weight:700; }
+.form-field input { min-height:48px; border:1px solid #c9d0da; border-radius:4px; padding:10px 12px; color:var(--ink); font:inherit; }
+.form-field input:focus-visible,.button:focus-visible { outline:3px solid #305e9a; outline-offset:2px; }
+.giving-form .button { justify-self:start; cursor:pointer; }
+.giving-form .button:disabled { cursor:wait; opacity:.65; }
+.payment-status { min-height:1.6em; margin:0; color:#637083; }
 .verses { display:flex; flex-direction:column; justify-content:center; background:var(--navy); color:white; border:0; }
 .verses blockquote { margin:0 0 18px; font-size:1.28rem; line-height:1.5; }
 .verses cite { color:var(--gold); font-weight:800; }
