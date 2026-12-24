@@ -3,15 +3,21 @@ const PAYSTACK_PUBLIC_KEY = "pk_test_REPLACE_WITH_YOUR_PAYSTACK_PUBLIC_KEY";
 const form = document.getElementById("giving-form");
 const amountInput = document.getElementById("giving-amount");
 const emailInput = document.getElementById("giving-email");
-const submitButton = document.getElementById("giving-submit");
+const submitButtons = form.querySelectorAll('button[type="submit"]');
 const paymentStatus = document.getElementById("payment-status");
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   paymentStatus.textContent = "";
+  const category = event.submitter?.dataset.category;
+
+  if (!category) {
+    paymentStatus.textContent = "Choose a giving category to continue.";
+    return;
+  }
 
   if (PAYSTACK_PUBLIC_KEY.includes("REPLACE")) {
-    paymentStatus.textContent = "Online giving is not configured yet. Please contact the church office.";
+    paymentStatus.textContent = `Paystack is not configured yet. Please contact the church office to give toward ${category.toLowerCase()}.`;
     return;
   }
 
@@ -26,7 +32,9 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  submitButton.disabled = true;
+  submitButtons.forEach((button) => {
+    button.disabled = true;
+  });
   let paymentCompleted = false;
 
   try {
@@ -35,16 +43,29 @@ form.addEventListener("submit", (event) => {
       email: emailInput.value.trim(),
       amount: amountInKobo,
       currency: "NGN",
+      metadata: {
+        custom_fields: [
+          {
+            display_name: "Giving category",
+            variable_name: "giving_category",
+            value: category,
+          },
+        ],
+      },
       callback: (transaction) => {
         paymentCompleted = true;
-        paymentStatus.textContent = `Payment submitted. Keep your reference: ${transaction.reference}. The church will confirm the transaction.`;
-        submitButton.disabled = false;
+        paymentStatus.textContent = `${category} payment submitted. Keep your reference: ${transaction.reference}. The church will confirm the transaction.`;
+        submitButtons.forEach((button) => {
+          button.disabled = false;
+        });
       },
       onClose: () => {
         if (!paymentCompleted) {
-          paymentStatus.textContent = "Checkout closed before payment was completed.";
+          paymentStatus.textContent = `${category} checkout closed before payment was completed.`;
         }
-        submitButton.disabled = false;
+        submitButtons.forEach((button) => {
+          button.disabled = false;
+        });
       },
     });
 
@@ -52,6 +73,8 @@ form.addEventListener("submit", (event) => {
   } catch (error) {
     console.error("Could not open Paystack checkout:", error);
     paymentStatus.textContent = "Secure checkout could not be opened. Please try again later.";
-    submitButton.disabled = false;
+    submitButtons.forEach((button) => {
+      button.disabled = false;
+    });
   }
 });

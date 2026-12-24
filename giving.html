@@ -31,9 +31,9 @@
     <section class="giving-content">
       <div class="container giving-grid">
         <article class="giving-card">
-          <p class="eyebrow">Tithes &amp; offerings</p>
+          <p class="eyebrow">Giving</p>
           <h2>Give securely</h2>
-          <p>Choose an amount and pay securely with Paystack. Payments are processed in Nigerian naira.</p>
+          <p>Enter your amount and email, then choose what you’re giving toward. Each option opens secure Paystack checkout.</p>
           <form class="giving-form" id="giving-form">
             <label class="form-field" for="giving-amount">
               Amount (NGN)
@@ -43,7 +43,14 @@
               Email address
               <input id="giving-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
             </label>
-            <button class="button button-primary" id="giving-submit" type="submit">Continue to Paystack</button>
+            <fieldset class="giving-options">
+              <legend>Choose a giving category</legend>
+              <button class="button button-primary" type="submit" data-category="Tithe">Give Tithe</button>
+              <button class="button button-primary" type="submit" data-category="Offering">Give Offering</button>
+              <button class="button button-primary" type="submit" data-category="Project Account">Give to Project Account</button>
+              <button class="button button-primary" type="submit" data-category="Welfare">Give to Welfare</button>
+              <button class="button button-primary" type="submit" data-category="Thanksgiving">Give Thanksgiving</button>
+            </fieldset>
             <p class="payment-status" id="payment-status" role="status" aria-live="polite"></p>
           </form>
         </article>
